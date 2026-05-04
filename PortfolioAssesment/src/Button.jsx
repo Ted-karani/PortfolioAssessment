@@ -1,5 +1,7 @@
-export default function Button(){
+import "./index.css"
+
+export default function Button({ onClick}){
     return(
-        <button className="Button" >Add</button>
+        <button className="Button" onClick={onClick} >Add</button>
     )
 }

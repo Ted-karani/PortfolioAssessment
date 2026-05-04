@@ -1,4 +1,4 @@
-import Button from "./Button";
+
 import "./index.css";
 
 export default function ProjectCard({project}){
@@ -6,7 +6,7 @@ export default function ProjectCard({project}){
         <div className="projectCard">
             <h2>{project.title}</h2>
             <p>{project.description}</p>
-            <Button/>
+            
 
         </div>
     )

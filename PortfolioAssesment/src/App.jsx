@@ -1,11 +1,9 @@
 import { useState } from 'react'
 import Header from './Header'
-import ProjectCard from './ProjectCard';
-
+import Form from './Form';
+import ProjectList from './ProjectList';
 
 export default function App(){
-
-
   const [projects , modifyProjects] = useState([
     {
       id: 1,
@@ -18,18 +16,23 @@ export default function App(){
       description: "Here is a netflix log in project with very enticing responsive designs, https://github.com/Ted-karani/Netflix-trial.git"
     }
   ]);
-  function preventDefault(event){
-    event.preventDefault();
+
+  function addNewProject(title , description) {
+    const newProject = {
+      
+      title,
+      description,
+    };
+    modifyProjects([...projects,  newProject])
   }
     return(
       <div>
     <Header/>
-    <form onSubmit={preventDefault}>
-      <h2>Add new Project</h2>
-      {projects.map((project => (
-        <ProjectCard key={project.id} project = {project}/>
-      )))}
-    </form>
+    <Form addNewProject = {addNewProject}/>
+    <div className='listPart'>
+  
+    <ProjectList projects={projects}/>
+    </div>
     </div>
   )
 }
